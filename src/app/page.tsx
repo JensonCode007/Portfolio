@@ -13,6 +13,10 @@ const jobs = [
 export default function Home() {
   return <>
     <Navbar/>
+    <div className="scene" aria-hidden="true">
+      <div className="river"/>
+      <span/><span/><span/>
+    </div>
     <main>
       <section id="home">
         <div className="wrap intro">
@@ -28,25 +32,10 @@ export default function Home() {
             </div>
           </div>
           <figure>
-            <figcaption><i/> <i/> <i/> <span>jenson@home:~</span></figcaption>
-            <Image src="/ascii_output_my_image.png" width={1324} height={1726} sizes="300px" alt="ASCII portrait of Jenson T Rajan" preload/>
-            <code>@jensoncode007<span>_</span></code>
+            <Image src="/ascii_output_my_image.png" width={1324} height={1726} sizes="320px" quality={75} alt="ASCII portrait of Jenson T Rajan" preload/>
           </figure>
         </div>
-        <a className="down" href="#projects" aria-label="Skip to projects"><ArrowDown/></a>
-      </section>
-      <section className="wrap block" id="projects">
-        <h2>/projects</h2>
-        <div className="cards">{projects.map(p =>
-          <article key={p.id} className={p.pinned ? "pinned" : ""}>
-            <h3>{p.title}{p.pinned && <Pin aria-label="Pinned" size={17}/>}</h3>
-            <p>{p.description}</p>
-            <small>{p.tags.join(" · ")}</small>
-            {p.githubUrl && <div className="links">
-              <a href={p.githubUrl}>View code <ArrowUpRight/></a>
-              {p.demo && <a href={p.demo}>{p.id==="termkit" ? "Gallery" : "Releases"} <ArrowUpRight/></a>}
-            </div>}
-          </article>)}</div>
+        <a className="down" href="#about" aria-label="Skip to about"><ArrowDown/></a>
       </section>
       <section id="about" className="wrap block">
         <h2>/about</h2>
@@ -57,6 +46,19 @@ export default function Home() {
         {jobs.map(([name,role,date,work]) => <div className="job" key={name}>
           <small>{date}</small><h3>{name}</h3><strong>{role}</strong><p>{work}</p>
         </div>)}
+      </section>
+      <section className="wrap block" id="projects">
+        <h2>/projects</h2>
+        <div className="cards">{projects.map(p =>
+          <article key={p.id} className={p.pinned ? "pinned" : ["titan", "uotf"].includes(p.id) ? "building" : ""}>
+            <h3>{p.title}{p.pinned && <Pin aria-label="Pinned" size={17}/>}</h3>
+            <p>{p.description}</p>
+            <small>{p.tags.join(" · ")}</small>
+            {p.githubUrl && <div className="links">
+              <a href={p.githubUrl}>View code <ArrowUpRight/></a>
+              {p.demo && <a href={p.demo}>{p.id==="termkit" ? "Gallery" : "Releases"} <ArrowUpRight/></a>}
+            </div>}
+          </article>)}</div>
       </section>
     </main>
     <footer className="wrap">© 2026 Jenson T Rajan <a href="#home">Back to top ↑</a></footer>

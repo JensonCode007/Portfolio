@@ -9,15 +9,6 @@
   --bg:#fafafa; --fg:#101010; --muted:#353535; --panel:#fff; --line:#c5c5c5; --accent:#111; --ink:white;
 }
 body { isolation:isolate }
-body::before {
- content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
- background:center / 100% 100% no-repeat url('/ridge.png');
- image-rendering:pixelated; transition:filter .4s;
-}
-[data-theme=light] body::before { filter:invert(1) }
-@media(max-aspect-ratio: 6/5) {
- body::before { background-size:cover; background-position:25% center }
-}
 .intro > div, #about, #experience, footer {
  text-shadow:0 1px 4px var(--bg),0 0 14px var(--bg);
 }
@@ -41,8 +32,8 @@ button,.down { display:grid; place-items:center; width:42px; height:42px; paddin
 button svg,.down svg { width:19px }
 .hamburger,.lucide-moon,[data-theme=light] .lucide-sun { display:none }
 [data-theme=light] .lucide-moon { display:block }
-#home { position:relative; border-bottom:1px solid var(--line); background:linear-gradient(90deg,var(--bg),transparent 56%); }
-.intro { min-height:min(760px,calc(100svh - 70px)); padding:76px 0 108px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:6%; animation:enter .6s ease-out }
+#home { position:relative; border-bottom:1px solid var(--line); background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 91%,transparent),color-mix(in srgb,var(--bg) 69%,transparent) 31%,transparent 54%); }
+.intro { min-height:calc(100svh - 70px); padding:76px 0 108px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:6%; animation:enter .6s ease-out }
 i { display:inline-block; width:9px; height:9px; border-radius:50%; background:currentColor }
 .hello { font-size:clamp(20px,2vw,28px); letter-spacing:-.04em }
 h1 { font-size:clamp(76px,10vw,128px); line-height:1; letter-spacing:-.065em; font-weight:700; margin:5px 0 25px -.05em }
@@ -51,12 +42,8 @@ h1 { font-size:clamp(76px,10vw,128px); line-height:1; letter-spacing:-.065em; fo
 .actions a { display:flex; align-items:center; min-height:44px }
 .primary { background:var(--accent); color:var(--ink); padding:12px 20px; font-size:15px; font-weight:700 }
 .primary:hover { color:var(--ink); transform:translateY(-3px) }
-figure { position:relative; justify-self:center; width:min(100%,304px); border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 42px #0003; background:#101010; border-color:#444; color:#eee }
-figcaption,code { padding:11px 16px; font-size:13px; gap:6px; display:flex }
-figcaption { color:#ccc }
-figcaption span { margin-left:auto }
-figure img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:center 26%; filter:grayscale(1) brightness(2) contrast(1.12); transition:filter .4s }
-code span { animation:blink 1s steps(2) infinite }
+figure { justify-self:center; width:min(100%,296px); background:black; border:1px solid #ffffff50; border-radius:18px; overflow:hidden; box-shadow:0 16px 42px #0004 }
+figure img { width:100%; height:auto }
 .down { position:absolute; bottom:26px; left:calc(50% - 21px); background:var(--bg) }
 .block { padding:64px 0; border-bottom:1px solid var(--line) }
 h2 { font-weight:700; font-size:clamp(32px,4vw,44px); line-height:1.2; letter-spacing:-.06em; margin-bottom:36px }
@@ -78,7 +65,6 @@ small { font-size:13px; margin-top:auto }
 .job p { margin-top:10px }
 footer { justify-content:space-between; font-size:13px; padding:30px 0 }
 @keyframes enter { from { opacity:0; transform:translateY(12px) } }
-@keyframes blink { 50% { opacity:0 } }
 @media(max-width:950px) {
   .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .bar { gap:10px }
@@ -88,10 +74,10 @@ footer { justify-content:space-between; font-size:13px; padding:30px 0 }
   .job small { float:none; display:block; margin-bottom:6px }
 }
 @media(max-width:740px) {
-  #home { background:linear-gradient(var(--bg),transparent 98%) }
+  #home { background:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 82%,transparent) 36%,transparent 63%) }
   .intro,.cards { grid-template-columns:1fr }
   .intro { gap:48px; padding:48px 0 64px }
-  figure { width:min(78%,260px) }
+  figure { width:min(65%,218px) }
   .down { display:none }
   .actions { gap:18px }
   .block { padding:42px 0 }
@@ -99,5 +85,35 @@ footer { justify-content:space-between; font-size:13px; padding:30px 0 }
   footer { font-size:11px }
 }
 @media(prefers-reduced-motion:reduce) {
-  *,html { scroll-behavior:auto; animation:none!important; transition:none!important }
+  *,*::before,*::after,html { scroll-behavior:auto; animation:none!important; transition:none!important }
+}
+.scene { position:fixed; inset:70px 0 0; z-index:-1; pointer-events:none; overflow:hidden; background:url(/ridge.png) center/100% 100%; image-rendering:pixelated }
+.scene::before { content:""; position:absolute; inset:0; background:url(/sun.png) center/100% 100%; opacity:0; transition:opacity .55s }
+[data-theme=light] .scene::before { opacity:1 }
+.river { position:absolute; inset:79% 0 0; clip-path:polygon(21% 0,78% 0,59% 100%,42% 100%); background:url(/ripples.svg) center/190px 56px; animation:water 6s linear infinite }
+@keyframes water { to { background-position:calc(50% + 190px) center } }
+.scene span { position:absolute; left:42%; top:15%; animation:fly 15s ease-in-out infinite alternate }
+.scene span:nth-child(3) { top:23%; animation-delay:-8s; scale:.68 }
+.scene span:nth-child(4) { top:12%; animation-delay:-3s; scale:.82 }
+.scene span::after { content:""; display:block; width:32px; height:16px; background:#090b18; clip-path:polygon(0 0,32% 20%,40% 47%,42% 25%,50% 41%,58% 25%,60% 47%,68% 20%,100% 0,85% 52%,70% 52%,63% 76%,55% 72%,50% 100%,45% 72%,37% 76%,30% 52%,15% 52%); animation:flap .38s steps(3) infinite alternate }
+[data-theme=light] .scene span::after { width:24px; height:22px; background:linear-gradient(90deg,#e44d21,#ffba39 43%,#341836 44% 56%,#ffba39 57%,#e44d21); clip-path:polygon(0 0,30% 10%,50% 40%,70% 10%,100% 0,92% 50%,74% 58%,86% 81%,66% 100%,50% 70%,34% 100%,14% 81%,26% 58%,8% 50%); animation-name:flutter }
+@keyframes fly { 0% { transform:translate(-30vw,3vh) } 32% { transform:translate(1vw,-5vh) } 68% { transform:translate(24vw,4vh) } 100% { transform:translate(52vw,-6vh) } }
+@keyframes flap { to { transform:scaleY(-.55) } }
+@keyframes flutter { to { transform:scaleX(.3) rotate(14deg) } }
+.building { position:relative; overflow:hidden; isolation:isolate; border:0 }
+.building::before,.building::after { content:""; position:absolute; z-index:-1 }
+.building::before { width:200%; aspect-ratio:1; left:50%; top:50%; background:conic-gradient(var(--line) 60%,#68b9ff,var(--fg) 99%,var(--line)); animation:flow 4s linear infinite }
+.building::after { inset:2px; border-radius:12px; background:var(--panel) }
+@keyframes flow { from { transform:translate(-50%,-50%) } to { transform:translate(-50%,-50%) rotate(360deg) } }
+@media(pointer:fine) {
+ body { cursor:url(/pointer.svg) 2 2,auto }
+ a,button { cursor:url(/pointer.svg) 2 2,pointer }
+}
+@media(max-aspect-ratio:6/5) {
+ .scene,.scene::before { background-size:cover; background-position:44% center }
+ .river { clip-path:polygon(0 0,100% 0,86% 100%,32% 100%) }
+ .scene span { top:7% }
+}
+@media(prefers-reduced-motion:reduce) {
+ .building::before { transform:translate(-50%,-50%) }
 }
