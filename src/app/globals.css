@@ -2,24 +2,37 @@
 
 :root {
   color-scheme: dark;
-  --bg:#0b0c0c; --fg:#f6f6f2; --muted:#afb3b0; --panel:#141616;
-  --line:#303432; --accent:#a5efbe; --ink:#092619;
+  --bg:#090909; --fg:#fff; --muted:#d1d1d1; --panel:#151515; --line:#424242; --accent:#fff; --ink:#111;
 }
 [data-theme=light] {
   color-scheme: light;
-  --bg:#f7f7f1; --fg:#161b18; --muted:#505951; --panel:#fff;
-  --line:#cfd6ce; --accent:#116338; --ink:white;
+  --bg:#fafafa; --fg:#101010; --muted:#353535; --panel:#fff; --line:#c5c5c5; --accent:#111; --ink:white;
 }
+body { isolation:isolate }
+body::before {
+ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background:center / 100% 100% no-repeat url('/ridge.png');
+ image-rendering:pixelated; transition:filter .4s;
+}
+[data-theme=light] body::before { filter:invert(1) }
+@media(max-aspect-ratio: 6/5) {
+ body::before { background-size:cover; background-position:25% center }
+}
+.intro > div, #about, #experience, footer {
+ text-shadow:0 1px 4px var(--bg),0 0 14px var(--bg);
+}
+.actions { text-shadow:none; color:var(--fg) }
+.block,footer { background:color-mix(in srgb,var(--bg) 89%, transparent); box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 89%, transparent); clip-path:inset(0 -100vmax) }
 html { scroll-behavior:smooth; scroll-padding-top:70px }
-body { background:var(--bg); color:var(--fg); font:16px/1.55 Arial,sans-serif }
+body { background:var(--bg); color:var(--fg); font:16px/1.55 "Space Grotesk Variable",system-ui,sans-serif }
 body,header,nav,article,figure,a,button { transition:background-color .35s,color .3s,border-color .3s,transform .25s }
 .wrap { width:min(1080px,90%); margin:auto }
 header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line) }
-.bar,nav,.actions,.links,.links a,.primary,.brand,.resume,figcaption,footer,.status { display:flex; align-items:center }
+.bar,nav,.actions,.links,.links a,.primary,.brand,.resume,figcaption,footer { display:flex; align-items:center }
 .bar { height:70px; gap:24px }
 .brand { font-weight:700; font-size:19px; letter-spacing:-.7px; gap:10px; margin-right:auto }
-b, h1 span, code span, h3 svg, strong, .status,.cat { color:var(--accent) }
-b,small,code,figcaption,nav,.status,.links,footer { font-family:Consolas,monospace }
+b, h1 span, code span, h3 svg, strong { color:var(--accent) }
+code,figcaption { font-family:ui-monospace,monospace }
 nav { gap:24px; font-size:14px }
 nav,p,small,figcaption,footer,.actions { color:var(--muted) }
 a:hover,button:hover { color:var(--accent) }
@@ -28,25 +41,22 @@ button,.down { display:grid; place-items:center; width:42px; height:42px; paddin
 button svg,.down svg { width:19px }
 .hamburger,.lucide-moon,[data-theme=light] .lucide-sun { display:none }
 [data-theme=light] .lucide-moon { display:block }
-#home { position:relative; border-bottom:1px solid var(--line); background-image:radial-gradient(var(--line) .85px,transparent 1px); background-size:24px 24px }
+#home { position:relative; border-bottom:1px solid var(--line); background:linear-gradient(90deg,var(--bg),transparent 56%); }
 .intro { min-height:min(760px,calc(100svh - 70px)); padding:76px 0 108px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:6%; animation:enter .6s ease-out }
-.status { gap:10px; font-size:14px; margin-bottom:30px }
 i { display:inline-block; width:9px; height:9px; border-radius:50%; background:currentColor }
-.status i { box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent) }
 .hello { font-size:clamp(20px,2vw,28px); letter-spacing:-.04em }
-h1 { font-size:clamp(76px,10vw,128px); line-height:1; letter-spacing:-.085em; font-weight:750; margin:5px 0 25px -.05em }
+h1 { font-size:clamp(76px,10vw,128px); line-height:1; letter-spacing:-.065em; font-weight:700; margin:5px 0 25px -.05em }
 .bio,#about p { font-size:clamp(18px,1.65vw,22px); max-width:490px }
 .actions { margin-top:32px; gap:22px; font-size:22px }
 .actions a { display:flex; align-items:center; min-height:44px }
 .primary { background:var(--accent); color:var(--ink); padding:12px 20px; font-size:15px; font-weight:700 }
 .primary:hover { color:var(--ink); transform:translateY(-3px) }
-figure { position:relative; justify-self:center; width:min(100%,304px); border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:9px 9px 0 var(--line) }
+figure { position:relative; justify-self:center; width:min(100%,304px); border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 42px #0003; background:#101010; border-color:#444; color:#eee }
 figcaption,code { padding:11px 16px; font-size:13px; gap:6px; display:flex }
+figcaption { color:#ccc }
 figcaption span { margin-left:auto }
 figure img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:center 26%; filter:grayscale(1) brightness(2) contrast(1.12); transition:filter .4s }
-[data-theme=light] figure img { filter:grayscale(1) brightness(2) contrast(1.12) invert(1) }
 code span { animation:blink 1s steps(2) infinite }
-.cat { position:absolute; width:78px; bottom:38px; right:-26px; filter:drop-shadow(3px 3px var(--bg)); animation:bob 3s steps(4) infinite }
 .down { position:absolute; bottom:26px; left:calc(50% - 21px); background:var(--bg) }
 .block { padding:64px 0; border-bottom:1px solid var(--line) }
 h2 { font-weight:700; font-size:clamp(32px,4vw,44px); line-height:1.2; letter-spacing:-.06em; margin-bottom:36px }
@@ -69,7 +79,6 @@ small { font-size:13px; margin-top:auto }
 footer { justify-content:space-between; font-size:13px; padding:30px 0 }
 @keyframes enter { from { opacity:0; transform:translateY(12px) } }
 @keyframes blink { 50% { opacity:0 } }
-@keyframes bob { 50% { transform:translateY(-5px) } }
 @media(max-width:950px) {
   .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .bar { gap:10px }
@@ -79,11 +88,11 @@ footer { justify-content:space-between; font-size:13px; padding:30px 0 }
   .job small { float:none; display:block; margin-bottom:6px }
 }
 @media(max-width:740px) {
+  #home { background:linear-gradient(var(--bg),transparent 98%) }
   .intro,.cards { grid-template-columns:1fr }
   .intro { gap:48px; padding:48px 0 64px }
   figure { width:min(78%,260px) }
   .down { display:none }
-  .status { margin-bottom:18px }
   .actions { gap:18px }
   .block { padding:42px 0 }
   .brand { font-size:17px }

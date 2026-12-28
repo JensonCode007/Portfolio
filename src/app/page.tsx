@@ -17,7 +17,6 @@ export default function Home() {
       <section id="home">
         <div className="wrap intro">
           <div>
-            <div className="status"><i/> Open to work</div>
             <p className="hello">Hey there, I’m</p>
             <h1>Jenson<span>.</span></h1>
             <p className="bio">Software engineer building reliable backends, AI systems and interactive web experiences.</p>
@@ -32,10 +31,6 @@ export default function Home() {
             <figcaption><i/> <i/> <i/> <span>jenson@home:~</span></figcaption>
             <Image src="/ascii_output_my_image.png" width={1324} height={1726} sizes="300px" alt="ASCII portrait of Jenson T Rajan" preload/>
             <code>@jensoncode007<span>_</span></code>
-            <svg className="cat" viewBox="0 0 26 20" aria-hidden="true" shapeRendering="crispEdges">
-              <path fill="currentColor" d="M2 1h2v2h2v2h7V3h2V1h2v10h2v5h3v-6h2V8h2v9h-2v2H2v-2H0V7h2z"/>
-              <path fill="var(--bg)" d="M4 8h2v3H4zm8 0h2v3h-2zm-5 5h4v1H7zm0 4h2v2H7z"/>
-            </svg>
           </figure>
         </div>
         <a className="down" href="#projects" aria-label="Skip to projects"><ArrowDown/></a>
