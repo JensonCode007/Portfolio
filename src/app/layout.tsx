@@ -15,9 +15,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}"}}/>
         {children}
         <SpeedInsights />
       </body>
