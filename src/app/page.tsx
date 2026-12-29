@@ -39,7 +39,7 @@ export default function Home() {
       </section>
       <section id="about" className="wrap block">
         <h2>/about</h2>
-        <p>I’m Jenson, a final-year computer science student. I love building tools, researching how things work and reading in my spare time.</p>
+        <p>I’m Jenson, a final-year computer science student. I love building tools, researching how things work and reading in my spare time. I just like to explore sys designs, build them to learn, implement them and sometimes just create a project out of it. If you ask me, why? I guess I just love to build things. </p>
       </section>
       <section id="experience" className="wrap block">
         <h2>/experience</h2>
